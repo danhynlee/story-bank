@@ -1,0 +1,20 @@
+# Python (backend)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# SQLite database files (local data, never commit)
+*.db
+*.sqlite3
+
+# Node / Next.js (frontend/.gitignore covers the details)
+node_modules/
+.next/
+
+# Env files (secrets)
+.env
+.env.*
+
+# Editor / OS
+.DS_Store

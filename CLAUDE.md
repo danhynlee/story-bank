@@ -1,7 +1,7 @@
 # Story Bank — Instructions for Claude Code
 
 ## What this is
-A personal app for storing and searching STAR interview stories.
+A personal app for storing and filtering STAR interview stories.
 This is a **learning project**: Danny is practicing starting a full-stack app from scratch
 (setup, architecture, and core logic). Understanding matters more than speed.
 `SPEC.md` is the source of truth for scope and design decisions.
@@ -29,7 +29,9 @@ This is a **learning project**: Danny is practicing starting a full-stack app fr
 
 ## Commands
 <!-- Fill in as we go -->
-- Run backend: (from `backend/`) `uvicorn app.main:app --reload`
+- Run backend: (from `backend/`) `uv run uvicorn app.main:app --reload`
 - Run frontend: (from `frontend/`) `npm run dev`
-- Backend tests:
-- Frontend lint/typecheck:
+- Backend tests: (from `backend/`) `uv run pytest`
+- Backend lint/format: (from `backend/`) `uv run ruff check .` and `uv run ruff format .` (CI uses `--check`)
+- Frontend lint/typecheck: (from `frontend/`) `npm run lint`, then `npx next typegen && npx tsc --noEmit`
+- CI: `.github/workflows/ci.yml` runs all of the above on every push and PR

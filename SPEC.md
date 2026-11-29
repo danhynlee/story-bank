@@ -69,3 +69,11 @@ Write your choice and a one-line reason for each. Ask Claude for trade-offs if y
 - Fresh clone → follow the README run steps → the app works
 - CI is green
 - README says what it is, how to run it, and one paragraph on the architecture, written by me
+
+## Implementation notes
+- `GET /tags` returns only tags with ≥1 story (with counts); no orphan cleanup.
+- SQLite: enable `PRAGMA foreign_keys=ON` via engine connect listener.
+- `Story.tags` uses `secondary=`; NO `cascade="all, delete"` (would delete shared Tag rows).
+- Timestamps: server-set UTC (`datetime.now(UTC)`); response schema serializes with `Z`. PUT handler sets `updated_at` explicitly.
+- `create_all()` only: model change = delete `story_bank.db` (in README; `*.db` gitignored).
+- Versions pinned: `.nvmrc`, `.python-version`; CI reads both; `npm ci`, pinned requirements.
