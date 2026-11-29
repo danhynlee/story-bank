@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI agent rules file that `next dev` regenerates on every run
+/AGENTS.md
